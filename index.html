@@ -107,6 +107,11 @@
       align-items: center;
       gap: 6px;
       transition: all 0.15s ease;
+      touch-action: manipulation;
+    }
+
+    button {
+      touch-action: manipulation;
     }
 
     .btn:hover:not(:disabled) {
@@ -303,29 +308,28 @@
     }
 
     .tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 6px;
       background: var(--surface);
       padding: 6px;
       border-radius: 14px;
       border: 1px solid var(--border);
       margin-bottom: 14px;
-      overflow-x: auto;
     }
 
     .tab-btn {
-      flex: 1;
-      min-width: 130px;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      padding: 10px 14px;
+      padding: 10px 8px;
       border-radius: 10px;
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       transition: all 0.15s ease;
-      white-space: nowrap;
+      text-align: center;
+      line-height: 1.25;
     }
 
     .tab-btn.active {
@@ -400,7 +404,8 @@
     .flashcard {
       position: relative;
       width: 100%;
-      min-height: 360px;
+      min-height: 320px;
+      display: grid;
       transform-style: preserve-3d;
       transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
       cursor: pointer;
@@ -411,8 +416,7 @@
     }
 
     .card-face {
-      position: absolute;
-      inset: 0;
+      grid-area: 1 / 1;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
       background: var(--surface);
@@ -423,7 +427,6 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      overflow-y: auto;
     }
 
     .card-back {
@@ -791,6 +794,71 @@
       padding: 1px 6px;
       font-size: 0.76rem;
       font-family: inherit;
+    }
+
+    @media (max-width: 640px) {
+      .kbd-hint {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 14px 12px 48px;
+      }
+      .brand h1 {
+        font-size: 1.12rem;
+      }
+      .deck-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .deck-card:last-child {
+        grid-column: 1 / -1;
+      }
+      .stats-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .stat-card {
+        padding: 10px 12px;
+      }
+      .tab-btn {
+        font-size: 0.8rem;
+        padding: 9px 6px;
+      }
+      .toolbar {
+        padding: 10px 12px;
+      }
+      .chip {
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+      .card-face,
+      .panel {
+        padding: 16px;
+      }
+      .question-text {
+        font-size: 0.98rem;
+      }
+      .fc-opt,
+      .quiz-opt {
+        font-size: 0.9rem;
+        padding: 10px 12px;
+      }
+      .fc-controls {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .fc-nav {
+        justify-content: space-between;
+      }
+      .fc-mark {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .list-opts {
+        grid-template-columns: 1fr;
+      }
     }
   </style>
 </head>

@@ -1,0 +1,2308 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pháp luật đại cương — Chương 1 (70 câu hỏi)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #3b82f6;
+      --primary-hover: #2563eb;
+      --primary-soft: #eff6ff;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 4px 10px -6px rgba(15, 23, 42, 0.05);
+      --radius: 16px;
+    }
+
+    html.dark {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --primary: #60a5fa;
+      --primary-hover: #3b82f6;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #4ade80;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --danger: #f87171;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --warning: #fbbf24;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --shadow: 0 12px 30px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    header.topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      margin: 2px 0 0;
+      font-size: 0.875rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--surface-2);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+    }
+
+    .btn-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: transparent;
+    }
+
+    .btn-warning {
+      background: var(--warning-soft);
+      color: var(--warning);
+      border-color: transparent;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: transparent;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-val {
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      overflow-x: auto;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 130px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+
+    .progress-wrap {
+      width: 100%;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Flashcard 3D */
+    .flashcard-stage {
+      perspective: 1400px;
+      margin-bottom: 16px;
+    }
+
+    .flashcard {
+      position: relative;
+      width: 100%;
+      min-height: 360px;
+      transform-style: preserve-3d;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+    }
+
+    .flashcard.flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
+    }
+
+    .card-back {
+      transform: rotateY(180deg);
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-warn {
+      background: var(--warning-soft);
+      color: var(--warning);
+    }
+
+    .badge-ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .star-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 4px 9px;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    .star-btn.starred {
+      color: #f59e0b;
+      border-color: #f59e0b;
+      background: var(--warning-soft);
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .fc-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 8px;
+      font-size: 0.94rem;
+    }
+
+    .fc-opt {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+
+    .card-hint {
+      margin-top: 14px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .answer-hero {
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--success-soft);
+      border: 1px solid var(--success);
+      margin: 12px 0;
+    }
+
+    .answer-hero .ans-letter {
+      font-size: 1.4rem;
+      font-weight: 800;
+      color: var(--success);
+      margin-bottom: 6px;
+    }
+
+    .answer-hero .ans-body {
+      font-size: 1.04rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .note-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--warning-soft);
+      color: var(--warning);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-top: 10px;
+    }
+
+    .fc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .fc-nav, .fc-mark {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Quiz Mode */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .quiz-opt {
+      width: 100%;
+      text-align: left;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+    }
+
+    .quiz-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .quiz-opt .opt-key {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .quiz-opt.correct {
+      border-color: var(--success);
+      background: var(--success-soft);
+    }
+
+    .quiz-opt.correct .opt-key {
+      background: var(--success);
+      color: #fff;
+      border-color: var(--success);
+    }
+
+    .quiz-opt.wrong {
+      border-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .quiz-opt.wrong .opt-key {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
+    .quiz-feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .quiz-feedback.ok {
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .quiz-feedback.err {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .quiz-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .nav-dot {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 8px;
+      padding: 6px 0;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .nav-dot.current {
+      outline: 2px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-dot.done-ok {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: var(--success);
+    }
+
+    .nav-dot.done-err {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: var(--danger);
+    }
+
+    /* List Mode */
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.92rem;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .list-cards {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .list-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+
+    .list-item-q {
+      font-weight: 600;
+      margin: 8px 0 10px;
+    }
+
+    .list-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    .list-opt {
+      padding: 8px 11px;
+      border-radius: 9px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+    }
+
+    .list-opt.is-answer {
+      background: var(--success-soft);
+      border-color: var(--success);
+      font-weight: 600;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 16px;
+      color: var(--text-muted);
+    }
+
+    .kbd-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+    }
+
+    kbd {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 1px 6px;
+      font-size: 0.76rem;
+      font-family: inherit;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Pháp luật đại cương — Chương 1</h1>
+        <p>Bộ 70 câu hỏi trắc nghiệm &amp; thẻ ghi nhớ (đã làm sạch &amp; rà soát đáp án)</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-sm" id="btnTheme" type="button">🌙 Giao diện tối</button>
+        <button class="btn btn-sm btn-danger" id="btnResetProgress" type="button">↺ Đặt lại tiến độ</button>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-card">
+        <span class="stat-label">Tổng câu hỏi</span>
+        <span class="stat-val" id="statTotal">70</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Đã thuộc (Thẻ)</span>
+        <span class="stat-val" id="statMastered" style="color: var(--success);">0 / 70</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Đánh dấu sao</span>
+        <span class="stat-val" id="statStarred" style="color: var(--warning);">0</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Điểm trắc nghiệm</span>
+        <span class="stat-val" id="statQuizScore">0 / 0</span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="flashcard" type="button">🗂️ Thẻ ghi nhớ</button>
+      <button class="tab-btn" data-tab="quiz" type="button">📝 Làm trắc nghiệm</button>
+      <button class="tab-btn" data-tab="list" type="button">📚 Tra cứu 70 câu</button>
+    </nav>
+
+    <div class="toolbar">
+      <div class="filter-group" id="partFilters">
+        <button class="chip active" data-filter="all" type="button">Tất cả (70)</button>
+        <button class="chip" data-filter="p1" type="button">Phần 1 (28)</button>
+        <button class="chip" data-filter="p2" type="button">Phần 2 (20)</button>
+        <button class="chip" data-filter="p3" type="button">Phần 3 (22)</button>
+        <button class="chip" data-filter="starred" type="button">★ Đã gắn sao</button>
+        <button class="chip" data-filter="wrong" type="button">✕ Câu làm sai</button>
+        <button class="chip" data-filter="unmastered" type="button">Chưa thuộc</button>
+      </div>
+      <div class="filter-group">
+        <button class="btn btn-sm" id="btnShuffle" type="button">🔀 Trộn thứ tự</button>
+        <button class="btn btn-sm" id="btnRestoreOrder" type="button">🔢 Thứ tự gốc</button>
+      </div>
+    </div>
+
+    <!-- FLASHCARD VIEW -->
+    <section id="view-flashcard">
+      <div class="progress-wrap"><div class="progress-fill" id="fcProgress"></div></div>
+      <div id="fcContent">
+        <div class="flashcard-stage">
+          <div class="flashcard" id="flashcardEl" title="Nhấn để lật thẻ (hoặc phím Space)">
+            <div class="card-face card-front">
+              <div>
+                <div class="card-meta">
+                  <div>
+                    <span class="badge" id="fcMetaFront">Câu 1 / 70</span>
+                    <span class="badge badge-ok hidden" id="fcMasteredBadge">✓ Đã thuộc</span>
+                  </div>
+                  <button class="star-btn" id="fcStarFront" type="button" title="Đánh dấu sao">★</button>
+                </div>
+                <div class="question-text" id="fcQuestionFront"></div>
+                <div class="fc-options" id="fcOptionsFront"></div>
+              </div>
+              <div class="card-hint">Nhấn vào thẻ hoặc phím <kbd>Space</kbd> để xem đáp án</div>
+            </div>
+
+            <div class="card-face card-back">
+              <div>
+                <div class="card-meta">
+                  <span class="badge badge-ok" id="fcMetaBack">Đáp án đúng</span>
+                  <button class="star-btn" id="fcStarBack" type="button" title="Đánh dấu sao">★</button>
+                </div>
+                <div class="question-text" id="fcQuestionBack" style="font-size:0.96rem;color:var(--text-muted);"></div>
+                <div class="answer-hero">
+                  <div class="ans-letter" id="fcAnsLetter"></div>
+                  <div class="ans-body" id="fcAnsText"></div>
+                </div>
+                <div class="note-box hidden" id="fcNoteBack"></div>
+              </div>
+              <div class="card-hint">Nhấn vào thẻ hoặc <kbd>Space</kbd> để lật lại</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fc-controls">
+          <div class="fc-nav">
+            <button class="btn" id="fcPrev" type="button">← Trước</button>
+            <span id="fcCounter" style="font-weight:700;font-size:0.92rem;min-width:68px;text-align:center;">1 / 70</span>
+            <button class="btn" id="fcNext" type="button">Sau →</button>
+          </div>
+          <div class="fc-mark">
+            <button class="btn btn-warning" id="fcNeedReview" type="button">↻ Cần ôn lại</button>
+            <button class="btn btn-success" id="fcKnow" type="button">✓ Đã thuộc</button>
+          </div>
+        </div>
+        <div class="kbd-hint">Phím tắt: <kbd>Space</kbd> lật thẻ · <kbd>←</kbd> / <kbd>→</kbd> chuyển câu · <kbd>S</kbd> gắn sao</div>
+      </div>
+      <div class="empty-state hidden" id="fcEmpty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="view-quiz" class="hidden">
+      <div class="progress-wrap"><div class="progress-fill" id="qzProgress"></div></div>
+      <div id="qzContent" class="quiz-layout">
+        <div class="panel">
+          <div class="card-meta">
+            <div>
+              <span class="badge" id="qzMeta">Câu 1 / 70</span>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button class="btn btn-sm" id="qzShuffleOpts" type="button" title="Đảo vị trí A/B/C/D trong phiên làm bài">Đảo A/B/C/D: Tắt</button>
+              <button class="star-btn" id="qzStar" type="button" title="Đánh dấu sao">★</button>
+            </div>
+          </div>
+          <div class="question-text" id="qzQuestion"></div>
+          <div class="quiz-options" id="qzOptions"></div>
+          <div class="quiz-feedback hidden" id="qzFeedback"></div>
+          <div class="note-box hidden" id="qzNote"></div>
+          <div class="quiz-footer">
+            <div style="display:flex;gap:8px;">
+              <button class="btn" id="qzPrev" type="button">← Câu trước</button>
+              <button class="btn btn-primary" id="qzNext" type="button">Câu tiếp →</button>
+            </div>
+            <button class="btn btn-sm" id="qzRestart" type="button">Làm lại bộ lọc này</button>
+          </div>
+          <div class="kbd-hint">Phím tắt: <kbd>A</kbd> <kbd>B</kbd> <kbd>C</kbd> <kbd>D</kbd> (hoặc <kbd>1</kbd>-<kbd>4</kbd>) chọn đáp án · <kbd>Enter</kbd> / <kbd>→</kbd> câu tiếp</div>
+        </div>
+
+        <aside class="panel" style="padding:16px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong style="font-size:0.92rem;">Danh sách câu</strong>
+            <span id="qzSideStats" style="font-size:0.8rem;color:var(--text-muted);">0/70</span>
+          </div>
+          <div class="nav-grid" id="qzNavGrid"></div>
+        </aside>
+      </div>
+      <div class="empty-state hidden" id="qzEmpty">Không có câu hỏi nào khớp bộ lọc hiện tại.</div>
+    </section>
+
+    <!-- LIST VIEW -->
+    <section id="view-list" class="hidden">
+      <div class="toolbar" style="margin-bottom:14px;">
+        <input class="search-input" id="searchInput" type="search" placeholder="Tìm nhanh câu hỏi hoặc đáp án (gõ có dấu hoặc không dấu)..." />
+        <button class="btn btn-sm" id="btnToggleHideAns" type="button">👁️ Ẩn đáp án</button>
+      </div>
+      <div class="list-cards" id="listContainer"></div>
+      <div class="empty-state hidden" id="listEmpty">Không tìm thấy câu hỏi phù hợp.</div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      // ================= PHẦN 1 (28 câu) =================
+      {
+        id: 1,
+        part: 1,
+        origLabel: "Phần 1 · Câu 1",
+        q: "Quan niệm của học thuyết Mác - Lênin về nguồn gốc của Nhà nước:",
+        options: {
+          A: "Nhà nước xuất hiện do thượng đế sáng tạo để bảo vệ trật tự chung",
+          B: "Nhà nước là kết quả phát triển của gia đình và quyền gia trưởng",
+          C: "Nhà nước là kết quả của một khế ước được ký kết giữa những con người sống trong trạng thái tự nhiên không có nhà nước",
+          D: "Nhà nước là sản phẩm và biểu hiện của những mâu thuẫn giai cấp không thể điều hòa được"
+        },
+        answer: "D"
+      },
+      {
+        id: 2,
+        part: 1,
+        origLabel: "Phần 1 · Câu 2",
+        q: "Bản chất giai cấp của nhà nước được thể hiện:",
+        options: {
+          A: "Là bộ máy đặc biệt nhằm duy trì sự thống trị về kinh tế, chính trị, tư tưởng",
+          B: "Là tổ chức thống trị về quyền lực trong xã hội",
+          C: "Là bộ máy đặc biệt nhằm duy trì sự thống trị về tư tưởng, văn hóa và tôn giáo",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "A"
+      },
+      {
+        id: 3,
+        part: 1,
+        origLabel: "Phần 1 · Câu 3",
+        q: "Nhà nước có những dấu hiệu đặc trưng cơ bản nào?",
+        options: {
+          A: "Một tổ chức quyền lực chính trị công cộng đặc biệt; có chủ quyền quốc gia, quyền ban hành pháp luật; thực hiện các hoạt động kinh tế",
+          B: "Một tổ chức quyền lực chính trị công cộng đặc biệt; quản lý dân cư theo lãnh thổ, có chủ quyền quốc gia; quyền ban hành pháp luật; quy định các loại thuế; quyết định những vấn đề quan trọng của đất nước",
+          C: "Một tổ chức quyền lực chính trị công cộng đặc biệt quản lý dân cư theo lãnh thổ; quyền ban hành pháp luật; quy định các loại thuế; có chủ quyền quốc gia",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "C"
+      },
+      {
+        id: 4,
+        part: 1,
+        origLabel: "Phần 1 · Câu 4",
+        q: "Nhà nước phân chia dân cư theo cách nào?",
+        options: {
+          A: "Theo huyết thống",
+          B: "Theo nghề nghiệp",
+          C: "Theo đơn vị hành chính lãnh thổ",
+          D: "Theo tôn giáo"
+        },
+        answer: "C"
+      },
+      {
+        id: 5,
+        part: 1,
+        origLabel: "Phần 1 · Câu 5",
+        q: "Các thuộc tính của pháp luật là:",
+        options: {
+          A: "Tính quy phạm phổ biến",
+          B: "Tính xác định chặt chẽ về mặt hình thức",
+          C: "Tính cưỡng chế của pháp luật",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "D"
+      },
+      {
+        id: 6,
+        part: 1,
+        origLabel: "Phần 1 · Câu 6",
+        q: "Pháp luật được hình thành bằng con đường nào?",
+        options: {
+          A: "Tập quán pháp",
+          B: "Tiền lệ pháp",
+          C: "Văn bản quy phạm pháp luật",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "D"
+      },
+      {
+        id: 7,
+        part: 1,
+        origLabel: "Phần 1 · Câu 7",
+        q: "Tính giai cấp của pháp luật được thể hiện ở:",
+        options: {
+          A: "Phản ánh ý chí của giai cấp thống trị",
+          B: "Là bộ phận thuộc kiến trúc thượng tầng của xã hội, bị quy định bởi cơ sở hạ tầng",
+          C: "Phản ánh nguyện vọng của con người và những quan điểm về các hành vi xử sự trong đời sống xã hội",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "A"
+      },
+      {
+        id: 8,
+        part: 1,
+        origLabel: "Phần 1 · Câu 8",
+        q: "Tính xã hội của pháp luật được thể hiện:",
+        options: {
+          A: "Đa số người dân chấp nhận",
+          B: "Thiểu số người dân chấp nhận",
+          C: "Các dân tộc chấp nhận",
+          D: "Được một nhóm người chấp nhận"
+        },
+        answer: "A"
+      },
+      {
+        id: 9,
+        part: 1,
+        origLabel: "Phần 1 · Câu 9",
+        q: "Chức năng giáo dục của pháp luật:",
+        options: {
+          A: "Làm cho con người hành động phù hợp với cách xử sự như ghi trong quy phạm pháp luật",
+          B: "Làm cho con người hành động phù hợp với cách xử sự như ghi trong tôn giáo, phong tục, tập quán",
+          C: "Làm cho con người hành động phù hợp với cách xử sự như trong tôn giáo, phong tục, tập quán",
+          D: "Làm cho con người hành động phù hợp với cách xử sự như trong nội quy và quy định của pháp luật"
+        },
+        answer: "A"
+      },
+      {
+        id: 10,
+        part: 1,
+        origLabel: "Phần 1 · Câu 10",
+        q: "Vai trò của pháp luật:",
+        options: {
+          A: "Là công cụ quản lý xã hội do nhà nước đặt ra",
+          B: "Là công cụ quản lý xã hội của các tổ chức chính trị xã hội",
+          C: "Là công cụ quản lý xã hội của các tổ chức đảng phái",
+          D: "Là công cụ quản lý xã hội của giáo hội"
+        },
+        answer: "A"
+      },
+      {
+        id: 11,
+        part: 1,
+        origLabel: "Phần 1 · Câu 11",
+        q: "Điền từ còn thiếu vào chỗ trống để hoàn thiện định nghĩa về nhà nước: \"Nhà nước là một tổ chức đặc biệt của ...(1)..., một bộ máy chuyên làm nhiệm vụ ...(2)... và thực hiện các chức năng quản lý đặc biệt nhằm duy trì trật tự xã hội, thực hiện mục đích bảo vệ địa vị của ...(3)... trong xã hội\"",
+        options: {
+          A: "(1) giai cấp thống trị, (2) bảo vệ, (3) người đứng đầu",
+          B: "(1) quyền lực công, (2) bảo vệ, (3) giai cấp thống trị",
+          C: "(1) quyền lực xã hội, (2) cưỡng chế, (3) giai cấp thống trị",
+          D: "(1) quyền lực chính trị, (2) cưỡng chế, (3) giai cấp thống trị"
+        },
+        answer: "D"
+      },
+      {
+        id: 12,
+        part: 1,
+        origLabel: "Phần 1 · Câu 12",
+        q: "Cơ sở kinh tế của xã hội cộng sản nguyên thuỷ?",
+        options: {
+          A: "Là chế độ sở hữu riêng về tư liệu sản xuất và sản phẩm lao động xã hội",
+          B: "Là chế độ sở hữu chung về tư liệu sản xuất và sản phẩm lao động xã hội",
+          C: "Mọi người trong xã hội đều lao động và hưởng thụ thành quả lao động khác nhau",
+          D: "Đây là thời kỳ có trình độ lực lượng sản xuất ở mức thấp"
+        },
+        answer: "B"
+      },
+      {
+        id: 13,
+        part: 1,
+        origLabel: "Phần 1 · Câu 13",
+        q: "Học thuyết nào về nguồn gốc của nhà nước cho thấy nhà nước là một phạm trù lịch sử chứ không phải một hiện tượng vĩnh cửu?",
+        options: {
+          A: "Học thuyết của chủ nghĩa Mác - Lênin",
+          B: "Thuyết gia trưởng",
+          C: "Thuyết thần học",
+          D: "Thuyết khế ước"
+        },
+        answer: "A"
+      },
+      {
+        id: 14,
+        part: 1,
+        origLabel: "Phần 1 · Câu 14",
+        q: "Bản chất của nhà nước bao gồm?",
+        options: {
+          A: "Tính xã hội",
+          B: "Tính giai cấp và tính xã hội",
+          C: "Tính giai cấp",
+          D: "Tính thống nhất"
+        },
+        answer: "B"
+      },
+      {
+        id: 15,
+        part: 1,
+        origLabel: "Phần 1 · Câu 15",
+        q: "Bản chất pháp luật được thể hiện?",
+        options: {
+          A: "Pháp luật là hiện tượng xã hội không mang tính giai cấp",
+          B: "Pháp luật là công cụ của đại đa số nhân dân lao động sử dụng",
+          C: "Pháp luật phản ánh ý chí của giai cấp thống trị trong xã hội",
+          D: "Pháp luật phản ánh ý chí của giai cấp bị trị trong xã hội"
+        },
+        answer: "C"
+      },
+      {
+        id: 16,
+        part: 1,
+        origLabel: "Phần 1 · Câu 16",
+        q: "\"Pháp luật là hệ thống các quy tắc xử sự mang tính ...(1)... chung, do ...(2)... ban hành và đảm bảo thực hiện, thể hiện ...(3)... của giai cấp thống trị và phụ thuộc vào các điều kiện ...(4)..., là nhân tố điều chỉnh các quan hệ xã hội\"?",
+        options: {
+          A: "bắt buộc - quốc hội - ý chí - chính trị",
+          B: "bắt buộc chung - nhà nước - lý tưởng - chính trị",
+          C: "bắt buộc - quốc hội - lý tưởng - kinh tế xã hội",
+          D: "bắt buộc - nhà nước - ý chí - kinh tế xã hội"
+        },
+        answer: "D"
+      },
+      {
+        id: 17,
+        part: 1,
+        origLabel: "Phần 1 · Câu 17",
+        q: "Tập quán pháp là việc:",
+        options: {
+          A: "Biến đổi những tục lệ, tập quán đã có sẵn thành pháp luật",
+          B: "Biến đổi những thói quen hành xử của con người trong lịch sử thành pháp luật",
+          C: "Biến đổi những quy phạm tôn giáo thành pháp luật",
+          D: "Tạo ra những tập quán mới và đưa vào hệ thống pháp luật"
+        },
+        answer: "A"
+      },
+      {
+        id: 18,
+        part: 1,
+        origLabel: "Phần 1 · Câu 18",
+        q: "Theo quan điểm của chủ nghĩa Mác - Lênin thì nguyên nhân xã hội làm xuất hiện nhà nước?",
+        options: {
+          A: "Do có sự phân công lao động trong xã hội",
+          B: "Do có sự phân hóa giai cấp và đấu tranh giai cấp trong xã hội",
+          C: "Do con người trong xã hội có sự tranh giành lợi ích",
+          D: "Do ý chí của con người trong xã hội"
+        },
+        answer: "B"
+      },
+      {
+        id: 19,
+        part: 1,
+        origLabel: "Phần 1 · Câu 19",
+        q: "Tổ chức thị tộc trong xã hội cộng sản nguyên thủy là:",
+        options: {
+          A: "Một xã hội độc lập có tổ chức",
+          B: "Một nhóm người cùng sinh sống, cùng lao động, phân phối của cải bình đẳng",
+          C: "Một nhóm người không có cùng quan hệ huyết thống",
+          D: "Một tổ chức độc lập có người đứng đầu"
+        },
+        answer: "B"
+      },
+      {
+        id: 20,
+        part: 1,
+        origLabel: "Phần 1 · Câu 20",
+        q: "Sự ra đời và tồn tại của nhà nước là:",
+        options: {
+          A: "Kết quả tất yếu của xã hội loài người, ở đâu có xã hội ở đó có nhà nước",
+          B: "Là kết quả tất yếu của xã hội có giai cấp và đấu tranh giai cấp",
+          C: "Do ý chí của các thành viên trong xã hội, mong muốn thành lập nhà nước để bảo vệ lợi ích chung",
+          D: "Tất cả các đáp án"
+        },
+        answer: "B"
+      },
+      {
+        id: 21,
+        part: 1,
+        origLabel: "Phần 1 · Câu 21",
+        q: "Thuộc tính cơ bản của pháp luật:",
+        options: {
+          A: "Tính cưỡng chế",
+          B: "Tính xác định chặt chẽ về hình thức",
+          C: "Tính quy phạm phổ biến",
+          D: "Tất cả các đáp án"
+        },
+        answer: "D"
+      },
+      {
+        id: 22,
+        part: 1,
+        origLabel: "Phần 1 · Câu 22",
+        q: "Nhận định nào sau đây là đặc trưng của pháp luật:",
+        options: {
+          A: "Pháp luật phản ánh ý chí của giai cấp thống trị",
+          B: "Pháp luật được đảm bảo thực hiện bởi nhà nước",
+          C: "Pháp luật là cơ sở để thiết lập, củng cố, tăng cường quyền lực nhà nước",
+          D: "Pháp luật là công cụ, phương tiện để nhà nước quản lý kinh tế, xã hội"
+        },
+        answer: "B"
+      },
+      {
+        id: 23,
+        part: 1,
+        origLabel: "Phần 1 · Câu 23",
+        q: "Theo thuyết thần học, nhà nước ra đời là do:",
+        options: {
+          A: "Sự sắp đặt của tôn giáo",
+          B: "Sự sáng tạo của tư duy thần học con người",
+          C: "Sự sáng tạo, sắp đặt của thượng đế",
+          D: "Tất cả các đáp án"
+        },
+        answer: "C"
+      },
+      {
+        id: 24,
+        part: 1,
+        origLabel: "Phần 1 · Câu 24",
+        q: "Đóng góp tích cực của thuyết khế ước xã hội đối với nhận thức về sự ra đời của nhà nước là:",
+        options: {
+          A: "Phủ nhận thuyết thần học",
+          B: "Nhà nước ra đời là do ý muốn chủ quan của các bên tham gia khế ước",
+          C: "Bản chất của nhà nước là phản ánh lợi ích của các thành viên trong xã hội",
+          D: "Mỗi thành viên trong xã hội đều có quyền yêu cầu nhà nước bảo vệ họ"
+        },
+        answer: "A"
+      },
+      {
+        id: 25,
+        part: 1,
+        origLabel: "Phần 1 · Câu 25",
+        q: "Theo thuyết bạo lực, nhà nước ra đời là sản phẩm của:",
+        options: {
+          A: "Sự đấu tranh giai cấp",
+          B: "Việc sử dụng bạo lực của thị tộc này đối với thị tộc khác",
+          C: "Sự đàn áp của hội đồng bô lão này với hội đồng bô lão khác",
+          D: "Sự tranh giành quyền lực giữa những người đứng đầu bộ lạc"
+        },
+        answer: "B"
+      },
+      {
+        id: 26,
+        part: 1,
+        origLabel: "Phần 1 · Câu 26",
+        q: "Đâu không phải là nhận định của chủ nghĩa Mác - Lênin về nhà nước?",
+        options: {
+          A: "Nhà nước là hiện tượng vĩnh cửu, bất biến",
+          B: "Nhà nước không phải là hiện tượng vĩnh cửu, bất biến",
+          C: "Nhà nước là một phạm trù lịch sử",
+          D: "Nhà nước là sản phẩm của xã hội có giai cấp và đấu tranh giai cấp"
+        },
+        answer: "A"
+      },
+      {
+        id: 27,
+        part: 1,
+        origLabel: "Phần 1 · Câu 27",
+        q: "Công xã nguyên thuỷ đã trải qua bao nhiêu lần phân công lao động xã hội?",
+        options: {
+          A: "2",
+          B: "3",
+          C: "4",
+          D: "5"
+        },
+        answer: "B"
+      },
+      {
+        id: 28,
+        part: 1,
+        origLabel: "Phần 1 · Câu 28",
+        q: "Đâu là đặc trưng của pháp luật mà: Thông qua khuôn mẫu hành vi đó, các chủ thể trong xã hội sẽ đo được hành vi của mình, biết được mình có thể làm gì, không được làm gì, phải làm như thế nào, qua đó pháp luật ràng buộc mọi người vào những khuôn khổ nhất định?",
+        options: {
+          A: "Tính quy phạm phổ biến (bắt buộc chung)",
+          B: "Tính xác định chặt chẽ về hình thức",
+          C: "Tính thuyết phục",
+          D: "Tính thống nhất"
+        },
+        answer: "A"
+      },
+
+      // ================= PHẦN 2 (20 câu) =================
+      {
+        id: 29,
+        part: 2,
+        origLabel: "Phần 2 · Câu 1",
+        q: "Thuyết khế ước xã hội là nền tảng tư tưởng cho cuộc cách mạng của giai cấp nào?",
+        options: {
+          A: "Giai cấp địa chủ phong kiến",
+          B: "Giai cấp công nhân",
+          C: "Giai cấp tư sản",
+          D: "Giai cấp nông dân"
+        },
+        answer: "C",
+        note: "Lưu ý: Bản Quizlet gốc ghi B (Giai cấp công nhân), nhưng theo giáo trình đáp án đúng là C (Giai cấp tư sản)."
+      },
+      {
+        id: 30,
+        part: 2,
+        origLabel: "Phần 2 · Câu 2",
+        q: "Lần phân công lao động nào có ý nghĩa quyết định sự tan rã chế độ cộng sản nguyên thủy và dẫn đến sự xuất hiện nhà nước?",
+        options: {
+          A: "Chăn nuôi tách khỏi trồng trọt",
+          B: "Thủ công nghiệp tách khỏi nông nghiệp",
+          C: "Buôn bán phát triển và thương nghiệp xuất hiện",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "C"
+      },
+      {
+        id: 31,
+        part: 2,
+        origLabel: "Phần 2 · Câu 3",
+        q: "Phương thức hình thành pháp luật chủ yếu ở Việt Nam là gì?",
+        options: {
+          A: "Tập quán pháp",
+          B: "Tiền lệ pháp",
+          C: "Văn bản quy phạm pháp luật",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "C"
+      },
+      {
+        id: 32,
+        part: 2,
+        origLabel: "Phần 2 · Câu 4",
+        q: "Chức năng điều chỉnh của pháp luật được thể hiện qua các hình thức:",
+        options: {
+          A: "Quy định, cho phép và ngăn cấm các chủ thể tham gia các quy phạm pháp luật",
+          B: "Quy định và cho phép các chủ thể tham gia các quy phạm pháp luật",
+          C: "Quy định và ngăn cấm các chủ thể tham gia các quy phạm pháp luật",
+          D: "Cho phép và ngăn cấm các chủ thể tham gia các quy phạm pháp luật"
+        },
+        answer: "A"
+      },
+      {
+        id: 33,
+        part: 2,
+        origLabel: "Phần 2 · Câu 5",
+        q: "Đâu KHÔNG phải là chức năng của pháp luật?",
+        options: {
+          A: "Chức năng điều chỉnh",
+          B: "Chức năng bảo vệ",
+          C: "Chức năng giáo dục",
+          D: "Chức năng thuyết phục"
+        },
+        answer: "D"
+      },
+      {
+        id: 34,
+        part: 2,
+        origLabel: "Phần 2 · Câu 6",
+        q: "Nội dung: \"Nhà nước có quyền định ra và thu các loại thuế dưới hình thức bắt buộc\" thuộc khía cạnh nào của nhà nước?",
+        options: {
+          A: "Bản chất của nhà nước",
+          B: "Đặc trưng của nhà nước",
+          C: "Chức năng của nhà nước",
+          D: "Vai trò của nhà nước"
+        },
+        answer: "B"
+      },
+      {
+        id: 35,
+        part: 2,
+        origLabel: "Phần 2 · Câu 7",
+        q: "Lần phân công lao động nào giữ vai trò rất quan trọng và có một ý nghĩa quyết định tới sự ra đời của nhà nước?",
+        options: {
+          A: "Lần thứ nhất",
+          B: "Lần thứ hai",
+          C: "Lần thứ ba",
+          D: "Cả ba lần"
+        },
+        answer: "C"
+      },
+      {
+        id: 36,
+        part: 2,
+        origLabel: "Phần 2 · Câu 8",
+        q: "Quyền lực công cộng đặc biệt của nhà nước nhằm phục vụ cho giai cấp nào?",
+        options: {
+          A: "Là quyền lực công cộng nhằm phục vụ cho giai cấp thống trị trong quá trình quản lý xã hội",
+          B: "Là quyền lực phục vụ riêng cho một tầng lớp trong xã hội",
+          C: "Là quyền lực của một tầng lớp bị trị trong xã hội",
+          D: "Là quyền lực thuộc về mọi thành viên trong xã hội"
+        },
+        answer: "A"
+      },
+      {
+        id: 37,
+        part: 2,
+        origLabel: "Phần 2 · Câu 9",
+        q: "Nhận định nào sau đây là đúng?",
+        options: {
+          A: "Trong xã hội tồn tại ý thức pháp luật thống nhất",
+          B: "Tồn tại xã hội chịu sự quy định của ý thức pháp luật",
+          C: "Ý thức pháp luật luôn lạc hậu hơn tồn tại xã hội",
+          D: "Ý thức pháp luật của giai cấp thống trị được thể hiện chủ yếu trong hệ thống pháp luật"
+        },
+        answer: "D"
+      },
+      {
+        id: 38,
+        part: 2,
+        origLabel: "Phần 2 · Câu 10",
+        q: "Khi nghiên cứu về bản chất nhà nước thì nhận định nào sau đây là đúng?",
+        options: {
+          A: "Bất cứ nhà nước nào cũng thể hiện bản chất giai cấp rõ nét hơn bản chất xã hội",
+          B: "Bất cứ nhà nước nào cũng chỉ là bộ máy dùng để duy trì sự thống trị của giai cấp này với giai cấp khác",
+          C: "Bất cứ nhà nước nào cũng thể hiện bản chất xã hội rõ nét hơn bản chất giai cấp",
+          D: "Bất cứ nhà nước nào cũng thể hiện bản chất giai cấp và bản chất xã hội"
+        },
+        answer: "D"
+      },
+      {
+        id: 39,
+        part: 2,
+        origLabel: "Phần 2 · Câu 11",
+        q: "Quyền lực và hệ thống tổ chức quyền lực trong xã hội công xã nguyên thủy được hiểu là:",
+        options: {
+          A: "Đứng trên xã hội, tách khỏi xã hội và phục vụ lợi ích của hội đồng thị tộc, các tù trưởng, thủ lĩnh",
+          B: "Đứng trên xã hội, tách khỏi xã hội và phục vụ lợi ích của các thành viên trong xã hội",
+          C: "Hòa nhập vào xã hội và phục vụ lợi ích của hội đồng thị tộc, thủ lĩnh, tù trưởng",
+          D: "Hòa nhập vào xã hội và phục vụ lợi ích của các thành viên trong xã hội"
+        },
+        answer: "D"
+      },
+      {
+        id: 40,
+        part: 2,
+        origLabel: "Phần 2 · Câu 12",
+        q: "Theo quan điểm của chủ nghĩa Mác - Lênin, nhận định nào sau đây là đúng?",
+        options: {
+          A: "Nhà nước là hiện tượng tự nhiên của xã hội loài người",
+          B: "Nhà nước là hiện tượng vĩnh cửu, bất biến",
+          C: "Nhà nước là hiện tượng xã hội mang tính lịch sử",
+          D: "Nhà nước xuất hiện và tồn tại cùng với sự xuất hiện và tồn tại của loài người"
+        },
+        answer: "C"
+      },
+      {
+        id: 41,
+        part: 2,
+        origLabel: "Phần 2 · Câu 13",
+        q: "Khẳng định nào sau đây là sai?",
+        options: {
+          A: "Chức năng đối nội của nhà nước là cơ sở cho việc thực hiện chức năng đối ngoại",
+          B: "Kết quả của việc thực hiện chức năng đối ngoại tác động đến việc thực hiện chức năng đối nội của nhà nước",
+          C: "Chức năng đối nội đóng vai trò quan trọng đối với sự phát triển nhà nước",
+          D: "Chức năng đối ngoại đóng vai trò quyết định đối với sự tồn tại của nhà nước"
+        },
+        answer: "D"
+      },
+      {
+        id: 42,
+        part: 2,
+        origLabel: "Phần 2 · Câu 14",
+        q: "Hình thức pháp luật sớm nhất và được sử dụng nhiều trong các nhà nước chủ nô và nhà nước phong kiến là:",
+        options: {
+          A: "Tiền lệ pháp",
+          B: "Tập quán pháp",
+          C: "Điều lệ pháp",
+          D: "Văn bản quy phạm pháp luật"
+        },
+        answer: "B"
+      },
+      {
+        id: 43,
+        part: 2,
+        origLabel: "Phần 2 · Câu 15",
+        q: "Lần phân công lao động thứ nhất trong xã hội công xã nguyên thuỷ là:",
+        options: {
+          A: "Sự xuất hiện của dụng cụ lao động, thủ công nghiệp tách khỏi trồng trọt, chăn nuôi",
+          B: "Chăn nuôi tách ra khỏi trồng trọt",
+          C: "Sự xuất hiện của thương nghiệp",
+          D: "Không có đáp án đúng"
+        },
+        answer: "B"
+      },
+      {
+        id: 44,
+        part: 2,
+        origLabel: "Phần 2 · Câu 16",
+        q: "Nhận định của chủ nghĩa Mác - Lênin về bản chất của nhà nước?",
+        options: {
+          A: "Bộ máy nhà nước luôn luôn tồn tại phi giai cấp",
+          B: "Nhà nước không phải là công cụ thống trị giai cấp trong xã hội có giai cấp",
+          C: "Nhà nước luôn mang bản chất giai cấp sâu sắc",
+          D: "Nhà nước tồn tại như một hiện tượng vĩnh cửu"
+        },
+        answer: "C"
+      },
+      {
+        id: 45,
+        part: 2,
+        origLabel: "Phần 2 · Câu 17",
+        q: "Chọn đáp án chính xác nhất về chức năng của nhà nước:",
+        options: {
+          A: "Chức năng đối nội và đối ngoại",
+          B: "Tổ chức và quản lý nền kinh tế, văn hoá, khoa học",
+          C: "Bảo vệ trật tự xã hội, quyền dân tộc và chống giặc ngoại xâm",
+          D: "Tất cả các phương án"
+        },
+        answer: "A"
+      },
+      {
+        id: 46,
+        part: 2,
+        origLabel: "Phần 2 · Câu 18",
+        q: "Đâu KHÔNG PHẢI là nhận định của chủ nghĩa Mác - Lênin về nhà nước và pháp luật?",
+        options: {
+          A: "Đây là hai hiện tượng lịch sử cơ bản nhất của đời sống chính trị - xã hội",
+          B: "Ra đời dựa trên chế độ tư hữu về tài sản và sự phân hoá giai cấp",
+          C: "Cùng tiêu vong khi xã hội tiến tới chủ nghĩa cộng sản",
+          D: "Pháp luật và nhà nước luôn tồn tại trong các hình thái kinh tế xã hội"
+        },
+        answer: "D"
+      },
+      {
+        id: 47,
+        part: 2,
+        origLabel: "Phần 2 · Câu 19",
+        q: "Vì sao chủ nghĩa Mác - Lênin khẳng định pháp luật luôn mang bản chất giai cấp:",
+        options: {
+          A: "Là sản phẩm của xã hội có giai cấp",
+          B: "Thể hiện ý chí của giai cấp thống trị",
+          C: "Bảo vệ lợi ích của giai cấp thống trị",
+          D: "Tất cả các phương án trên"
+        },
+        answer: "D"
+      },
+      {
+        id: 48,
+        part: 2,
+        origLabel: "Phần 2 · Câu 20",
+        q: "Theo nguyên tắc phân quyền, bộ máy nhà nước tư sản được phân chia thành:",
+        options: {
+          A: "2 quyền (lập pháp - hành pháp)",
+          B: "3 quyền (lập pháp - hành pháp - tư pháp)",
+          C: "4 quyền (lập pháp - hành pháp - tư pháp - hiến pháp)",
+          D: "Không có đáp án đúng"
+        },
+        answer: "B"
+      },
+
+      // ================= PHẦN 3 (22 câu) =================
+      {
+        id: 49,
+        part: 3,
+        origLabel: "Phần 3 · Câu 1",
+        q: "Nhà nước CHXHCN Việt Nam có hình thức cấu trúc là:",
+        options: {
+          A: "Nhà nước đơn nhất",
+          B: "Nhà nước liên bang",
+          C: "Nhà nước liên minh",
+          D: "Nhà nước đơn nhất và nhà nước liên minh"
+        },
+        answer: "A"
+      },
+      {
+        id: 50,
+        part: 3,
+        origLabel: "Phần 3 · Câu 2",
+        q: "Hội đồng nhân dân thuộc phân hệ cơ quan nào trong Bộ máy Nhà nước Cộng hòa Xã hội chủ nghĩa Việt Nam?",
+        options: {
+          A: "Cơ quan hành chính",
+          B: "Cơ quan quyền lực",
+          C: "Cơ quan xét xử",
+          D: "Cơ quan kiểm sát"
+        },
+        answer: "B"
+      },
+      {
+        id: 51,
+        part: 3,
+        origLabel: "Phần 3 · Câu 3",
+        q: "Bộ Giao thông vận tải thuộc phân hệ cơ quan nào trong Bộ máy Nhà nước Cộng hòa Xã hội chủ nghĩa Việt Nam?",
+        options: {
+          A: "Cơ quan quyền lực",
+          B: "Cơ quan hành chính",
+          C: "Cơ quan xét xử",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "B"
+      },
+      {
+        id: 52,
+        part: 3,
+        origLabel: "Phần 3 · Câu 4",
+        q: "Hội đồng nhân dân tỉnh thuộc phân hệ cơ quan nào?",
+        options: {
+          A: "Cơ quan quyền lực",
+          B: "Cơ quan hành chính",
+          C: "Cơ quan xét xử",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "A"
+      },
+      {
+        id: 53,
+        part: 3,
+        origLabel: "Phần 3 · Câu 5",
+        q: "Chính phủ thuộc phân hệ cơ quan nào?",
+        options: {
+          A: "Cơ quan quyền lực",
+          B: "Cơ quan hành chính",
+          C: "Cơ quan xét xử",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "B"
+      },
+      {
+        id: 54,
+        part: 3,
+        origLabel: "Phần 3 · Câu 6",
+        q: "Bản chất pháp luật của Nhà nước Việt Nam được thể hiện những đặc điểm nào?",
+        options: {
+          A: "Thể hiện ý chí tâm tư, nguyện vọng của nhân dân; kết hợp giáo dục, thuyết phục, nêu gương",
+          B: "Khẳng định đường lối và tạo hành lang pháp lý cho sự phát triển của nền kinh tế thị trường định hướng Xã hội chủ nghĩa",
+          C: "Là sự kết hợp của tập quán, đạo đức, quy phạm của các tổ chức xã hội, là công cụ thực hiện đường lối chủ trương của Đảng và Nhà nước",
+          D: "Tất cả các phương án đều đúng"
+        },
+        answer: "D"
+      },
+      {
+        id: 55,
+        part: 3,
+        origLabel: "Phần 3 · Câu 7",
+        q: "Hình thức chính thể của Nhà nước Cộng hòa Xã hội chủ nghĩa Việt Nam là:",
+        options: {
+          A: "Cộng hòa Xã hội chủ nghĩa",
+          B: "Chủ nghĩa xã hội",
+          C: "Cộng hòa dân chủ",
+          D: "Xã hội chủ nghĩa"
+        },
+        answer: "A"
+      },
+      {
+        id: 56,
+        part: 3,
+        origLabel: "Phần 3 · Câu 8",
+        q: "Việc thực hiện quyền lực trong Nhà nước Cộng hòa Xã hội chủ nghĩa Việt Nam có sự:",
+        options: {
+          A: "Phân chia quyền lực",
+          B: "Phân công, phân nhiệm và phối hợp trong việc thực hiện quyền lực nhà nước",
+          C: "Ba quyền lập pháp, hành pháp và tư pháp được giao tách bạch cho 3 cơ quan Quốc hội, Chính phủ và Tòa án",
+          D: "Tập trung quyền lực vào Quốc hội và Chính phủ"
+        },
+        answer: "B"
+      },
+      {
+        id: 57,
+        part: 3,
+        origLabel: "Phần 3 · Câu 9",
+        q: "Cơ quan thường trực của Quốc hội nước ta là?",
+        options: {
+          A: "Ủy ban Quốc hội",
+          B: "Ủy ban thường vụ Quốc hội",
+          C: "Ủy ban kinh tế và ngân sách",
+          D: "Ủy ban đối nội và đối ngoại"
+        },
+        answer: "B"
+      },
+      {
+        id: 58,
+        part: 3,
+        origLabel: "Phần 3 · Câu 10",
+        q: "Việc tổ chức thực hiện quyền lực Nhà nước ở nước ta được thể hiện ở:",
+        options: {
+          A: "Quyền lực nhà nước thuộc về cơ quan cấp cao, do nhân dân bầu ra theo nhiệm kỳ",
+          B: "Quyền lực nhà nước thuộc về người đứng đầu nhà nước",
+          C: "Quyền lực nhà nước tập trung toàn bộ hay một phần vào trong tay người đứng đầu nhà nước",
+          D: "Tất cả đáp án trên"
+        },
+        answer: "A"
+      },
+      {
+        id: 59,
+        part: 3,
+        origLabel: "Phần 3 · Câu 11",
+        q: "Tổ chức nào dưới đây có quyền lực công cộng đặc biệt?",
+        options: {
+          A: "Các tổ chức phi chính phủ",
+          B: "Các tổng công ty",
+          C: "Hội liên hiệp phụ nữ",
+          D: "Nhà nước"
+        },
+        answer: "D"
+      },
+      {
+        id: 60,
+        part: 3,
+        origLabel: "Phần 3 · Câu 12",
+        q: "Theo Hiến pháp Việt Nam 2013, Thủ tướng chính phủ nước Cộng hòa Xã hội chủ nghĩa Việt Nam được bầu như thế nào?",
+        options: {
+          A: "Do nhân dân bầu",
+          B: "Do Quốc hội bầu theo sự giới thiệu của Chủ tịch nước",
+          C: "Do Chính phủ bầu",
+          D: "Do Hội đồng nhân dân các cấp bầu"
+        },
+        answer: "B"
+      },
+      {
+        id: 61,
+        part: 3,
+        origLabel: "Phần 3 · Câu 13",
+        q: "Khi nghiên cứu về bộ máy Nhà nước Việt Nam, khẳng định nào sau đây là đúng:",
+        options: {
+          A: "Chính phủ có quyền giám sát toàn bộ hoạt động của Nhà nước",
+          B: "Quốc hội là cơ quan quyền lực cao nhất của Nhà nước",
+          C: "Hội đồng nhân dân là cơ quan hành chính ở địa phương, đại diện cho nhân dân ở địa phương",
+          D: "Không có đáp án đúng"
+        },
+        answer: "B"
+      },
+      {
+        id: 62,
+        part: 3,
+        origLabel: "Phần 3 · Câu 14",
+        q: "Nước Việt Nam Dân chủ Cộng hòa có chủ quyền quốc gia từ khi nào?",
+        options: {
+          A: "Năm 1930 (Đảng Cộng sản Việt Nam ra đời)",
+          B: "Năm 1945 (Chủ tịch Hồ Chí Minh đọc bản tuyên ngôn độc lập)",
+          C: "Năm 1954 (Kháng chiến chống Pháp thành công)",
+          D: "Năm 1975 (Kháng chiến chống Mỹ thành công)"
+        },
+        answer: "B"
+      },
+      {
+        id: 63,
+        part: 3,
+        origLabel: "Phần 3 · Câu 15",
+        q: "Hội đồng nhân dân các cấp được hiểu là:",
+        options: {
+          A: "Cơ quan hành chính nhà nước ở địa phương",
+          B: "Cơ quan quyền lực nhà nước ở địa phương",
+          C: "Cơ quan chấp hành, thực thi nhiệm vụ của Chính phủ và ủy ban nhân dân các cấp",
+          D: "Do Quốc hội bầu ra"
+        },
+        answer: "B"
+      },
+      {
+        id: 64,
+        part: 3,
+        origLabel: "Phần 3 · Câu 16",
+        q: "Nhận định: \"Nhà nước là tổ chức duy nhất có quyền ban hành pháp luật và đảm bảo pháp luật được thực hiện\" nhằm làm rõ vấn đề gì?",
+        options: {
+          A: "Bản chất của nhà nước",
+          B: "Đặc trưng của nhà nước",
+          C: "Chức năng của nhà nước",
+          D: "Không có đáp án đúng"
+        },
+        answer: "B"
+      },
+      {
+        id: 65,
+        part: 3,
+        origLabel: "Phần 3 · Câu 17",
+        q: "Bộ máy Nhà nước Cộng hòa Xã hội chủ nghĩa Việt Nam bao gồm mấy phân hệ?",
+        options: {
+          A: "2",
+          B: "3",
+          C: "4",
+          D: "5"
+        },
+        answer: "C"
+      },
+      {
+        id: 66,
+        part: 3,
+        origLabel: "Phần 3 · Câu 18",
+        q: "Nhà nước Cộng hoà Xã hội chủ nghĩa Việt Nam mang bản chất giai cấp nào?",
+        options: {
+          A: "Giai cấp tư sản",
+          B: "Giai cấp công nhân",
+          C: "Giai cấp nông dân và tầng lớp trí thức tiểu tư sản",
+          D: "Tất cả các đáp án trên"
+        },
+        answer: "B"
+      },
+      {
+        id: 67,
+        part: 3,
+        origLabel: "Phần 3 · Câu 19",
+        q: "Phân hệ các cơ quan quyền lực nhà nước của Nhà nước Cộng hoà Xã hội chủ nghĩa Việt Nam bao gồm:",
+        options: {
+          A: "Quốc hội, Hội đồng nhân dân các cấp",
+          B: "Quốc hội, Uỷ ban nhân dân các cấp",
+          C: "Quốc hội, Chính phủ nước Cộng hoà Xã hội Chủ nghĩa Việt Nam",
+          D: "Quốc hội, Đảng Cộng sản Việt Nam"
+        },
+        answer: "A"
+      },
+      {
+        id: 68,
+        part: 3,
+        origLabel: "Phần 3 · Câu 20",
+        q: "Quốc hội nước Cộng hoà Xã hội chủ nghĩa Việt Nam được hiểu là:",
+        options: {
+          A: "Cơ quan đại biểu cao nhất của nhân dân, cơ quan quyền lực Nhà nước cao nhất của nước Cộng hoà Xã hội chủ nghĩa Việt Nam",
+          B: "Cơ quan đại biểu cao nhất của Đảng viên, cơ quan quyền lực cao nhất của Đảng Cộng sản Việt Nam",
+          C: "Cơ quan đại biểu cao nhất của Mặt trận Tổ quốc, cơ quan quyền lực cao nhất của Mặt trận Tổ quốc",
+          D: "Tất cả các đáp án"
+        },
+        answer: "A"
+      },
+      {
+        id: 69,
+        part: 3,
+        origLabel: "Phần 3 · Câu 21",
+        q: "Cơ quan đứng đầu phân hệ cơ quan hành chính Nhà nước là?",
+        options: {
+          A: "Uỷ ban Mặt trận Tổ quốc",
+          B: "Ban chấp hành Trung Ương Đảng",
+          C: "Ban Bí thư",
+          D: "Chính phủ"
+        },
+        answer: "D"
+      },
+      {
+        id: 70,
+        part: 3,
+        origLabel: "Phần 3 · Câu 22",
+        q: "Uỷ ban nhân dân xã, phường, thị trấn do cơ quan, tổ chức nào bầu ra?",
+        options: {
+          A: "Uỷ ban nhân dân tỉnh",
+          B: "Hội đồng nhân dân xã/phường/thị trấn",
+          C: "Đảng bộ xã/phường/thị trấn",
+          D: "Chính phủ"
+        },
+        answer: "B"
+      }
+    ];
+
+    // ================= STATE & STORAGE =================
+    const STORAGE_KEY = "pldc_c1_70_state_v1";
+    const defaultState = {
+      theme: "light",
+      mastered: [],
+      starred: [],
+      wrong: [],
+      tab: "flashcard",
+      filter: "all"
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        return {
+          ...defaultState,
+          ...parsed,
+          mastered: Array.isArray(parsed.mastered) ? parsed.mastered : [],
+          starred: Array.isArray(parsed.starred) ? parsed.starred : [],
+          wrong: Array.isArray(parsed.wrong) ? parsed.wrong : []
+        };
+      } catch {
+        return { ...defaultState };
+      }
+    }
+
+    const appState = loadState();
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch {}
+    }
+
+    let deck = [...QUESTIONS];
+    let fcIndex = 0;
+    let qzIndex = 0;
+    let qzAnswers = {}; // { [questionId]: { selectedKey, correct, displayOrder: ['A','B','C','D'] } }
+    let shuffleOptsEnabled = false;
+    let hideListAnswers = false;
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    function normVN(str) {
+      return (str || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d");
+    }
+
+    function applyTheme() {
+      const isDark = appState.theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      $("#btnTheme").textContent = isDark ? "☀️ Giao diện sáng" : "🌙 Giao diện tối";
+    }
+
+    function updateStats() {
+      $("#statTotal").textContent = QUESTIONS.length;
+      $("#statMastered").textContent = `${appState.mastered.length} / ${QUESTIONS.length}`;
+      $("#statStarred").textContent = appState.starred.length;
+
+      const answeredEntries = Object.values(qzAnswers);
+      const correctCount = answeredEntries.filter((x) => x.correct).length;
+      $("#statQuizScore").textContent = `${correctCount} / ${answeredEntries.length}`;
+    }
+
+    function getFilteredList(baseList = QUESTIONS) {
+      const f = appState.filter;
+      return baseList.filter((item) => {
+        if (f === "p1") return item.part === 1;
+        if (f === "p2") return item.part === 2;
+        if (f === "p3") return item.part === 3;
+        if (f === "starred") return appState.starred.includes(item.id);
+        if (f === "wrong") return appState.wrong.includes(item.id);
+        if (f === "unmastered") return !appState.mastered.includes(item.id);
+        return true;
+      });
+    }
+
+    function rebuildDeck(preserveOrder = true) {
+      if (preserveOrder) {
+        deck = getFilteredList(QUESTIONS);
+      } else {
+        deck = getFilteredList(deck);
+      }
+      if (fcIndex >= deck.length) fcIndex = Math.max(0, deck.length - 1);
+      if (qzIndex >= deck.length) qzIndex = Math.max(0, deck.length - 1);
+    }
+
+    function toggleStar(id) {
+      const idx = appState.starred.indexOf(id);
+      if (idx >= 0) appState.starred.splice(idx, 1);
+      else appState.starred.push(id);
+      saveState();
+      updateStats();
+      renderCurrentTab();
+    }
+
+    // ================= FLASHCARD RENDER =================
+    function renderFlashcard() {
+      const empty = $("#fcEmpty");
+      const content = $("#fcContent");
+      if (deck.length === 0) {
+        content.classList.add("hidden");
+        empty.classList.remove("hidden");
+        $("#fcProgress").style.width = "0%";
+        return;
+      }
+      content.classList.remove("hidden");
+      empty.classList.add("hidden");
+
+      const item = deck[fcIndex];
+      const isMastered = appState.mastered.includes(item.id);
+      const isStarred = appState.starred.includes(item.id);
+
+      $("#flashcardEl").classList.remove("flipped");
+      $("#fcMetaFront").textContent = `Câu ${item.id}/70 · ${item.origLabel}`;
+      $("#fcMetaBack").textContent = `Câu ${item.id}/70 · Đáp án đúng`;
+      $("#fcMasteredBadge").classList.toggle("hidden", !isMastered);
+
+      $("#fcStarFront").classList.toggle("starred", isStarred);
+      $("#fcStarBack").classList.toggle("starred", isStarred);
+      $("#fcStarFront").textContent = isStarred ? "★ Đã sao" : "☆ Gắn sao";
+      $("#fcStarBack").textContent = isStarred ? "★ Đã sao" : "☆ Gắn sao";
+
+      $("#fcQuestionFront").textContent = item.q;
+      $("#fcQuestionBack").textContent = item.q;
+
+      const optsHtml = ["A", "B", "C", "D"]
+        .map((k) => `<div class="fc-opt"><strong>${k}.</strong> ${escapeHtml(item.options[k])}</div>`)
+        .join("");
+      $("#fcOptionsFront").innerHTML = optsHtml;
+
+      $("#fcAnsLetter").textContent = `Đáp án ${item.answer}`;
+      $("#fcAnsText").textContent = item.options[item.answer];
+
+      if (item.note) {
+        $("#fcNoteBack").textContent = item.note;
+        $("#fcNoteBack").classList.remove("hidden");
+      } else {
+        $("#fcNoteBack").classList.add("hidden");
+      }
+
+      $("#fcCounter").textContent = `${fcIndex + 1} / ${deck.length}`;
+      $("#fcProgress").style.width = `${((fcIndex + 1) / deck.length) * 100}%`;
+      $("#fcPrev").disabled = fcIndex === 0;
+      $("#fcNext").disabled = fcIndex === deck.length - 1;
+    }
+
+    // ================= QUIZ RENDER =================
+    function getOptionOrder(item) {
+      if (qzAnswers[item.id]?.displayOrder) {
+        return qzAnswers[item.id].displayOrder;
+      }
+      const keys = ["A", "B", "C", "D"];
+      if (!shuffleOptsEnabled) return keys;
+      const copy = [...keys];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function renderQuiz() {
+      const empty = $("#qzEmpty");
+      const content = $("#qzContent");
+      if (deck.length === 0) {
+        content.classList.add("hidden");
+        empty.classList.remove("hidden");
+        $("#qzProgress").style.width = "0%";
+        return;
+      }
+      content.classList.remove("hidden");
+      empty.classList.add("hidden");
+
+      const item = deck[qzIndex];
+      const rec = qzAnswers[item.id];
+      const order = getOptionOrder(item);
+      if (!rec) {
+        // Cache order temporarily on dataset so re-renders keep order until answered/restarted
+        if (!item._tmpOrder || item._tmpShuffle !== shuffleOptsEnabled) {
+          item._tmpOrder = order;
+          item._tmpShuffle = shuffleOptsEnabled;
+        }
+      }
+      const displayOrder = rec ? rec.displayOrder : item._tmpOrder;
+
+      $("#qzMeta").textContent = `Câu ${item.id}/70 · ${item.origLabel}`;
+      const isStarred = appState.starred.includes(item.id);
+      $("#qzStar").classList.toggle("starred", isStarred);
+      $("#qzStar").textContent = isStarred ? "★ Đã sao" : "☆ Gắn sao";
+      $("#qzQuestion").textContent = item.q;
+
+      const labels = ["A", "B", "C", "D"];
+      const optsContainer = $("#qzOptions");
+      optsContainer.innerHTML = "";
+
+      displayOrder.forEach((origKey, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        const shownKey = labels[idx];
+        btn.innerHTML = `<span class="opt-key">${shownKey}</span><span>${escapeHtml(item.options[origKey])}</span>`;
+
+        if (rec) {
+          btn.disabled = true;
+          if (origKey === item.answer) btn.classList.add("correct");
+          else if (origKey === rec.selectedKey) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => handleQuizSelect(item, origKey, displayOrder));
+        }
+        optsContainer.appendChild(btn);
+      });
+
+      const fb = $("#qzFeedback");
+      const noteEl = $("#qzNote");
+      if (rec) {
+        fb.classList.remove("hidden", "ok", "err");
+        const correctShownIdx = displayOrder.indexOf(item.answer);
+        const correctShownLabel = labels[correctShownIdx];
+        if (rec.correct) {
+          fb.classList.add("ok");
+          fb.textContent = `✓ Chính xác! Đáp án là ${correctShownLabel} (${item.options[item.answer]})`;
+        } else {
+          fb.classList.add("err");
+          fb.textContent = `✕ Chưa đúng. Đáp án đúng là ${correctShownLabel}: ${item.options[item.answer]}`;
+        }
+        if (item.note) {
+          noteEl.textContent = item.note;
+          noteEl.classList.remove("hidden");
+        } else {
+          noteEl.classList.add("hidden");
+        }
+      } else {
+        fb.classList.add("hidden");
+        noteEl.classList.add("hidden");
+      }
+
+      $("#qzPrev").disabled = qzIndex === 0;
+      $("#qzNext").disabled = qzIndex === deck.length - 1;
+
+      const answeredInDeck = deck.filter((q) => qzAnswers[q.id]).length;
+      $("#qzProgress").style.width = `${(answeredInDeck / deck.length) * 100}%`;
+      $("#qzSideStats").textContent = `${answeredInDeck}/${deck.length} đã làm`;
+
+      const grid = $("#qzNavGrid");
+      grid.innerHTML = "";
+      deck.forEach((q, idx) => {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "nav-dot";
+        dot.textContent = q.id;
+        if (idx === qzIndex) dot.classList.add("current");
+        const ans = qzAnswers[q.id];
+        if (ans) dot.classList.add(ans.correct ? "done-ok" : "done-err");
+        dot.addEventListener("click", () => {
+          qzIndex = idx;
+          renderQuiz();
+        });
+        grid.appendChild(dot);
+      });
+    }
+
+    function handleQuizSelect(item, selectedKey, displayOrder) {
+      const correct = selectedKey === item.answer;
+      qzAnswers[item.id] = { selectedKey, correct, displayOrder };
+
+      if (!correct) {
+        if (!appState.wrong.includes(item.id)) appState.wrong.push(item.id);
+      } else {
+        // Remove from wrong list once answered correctly
+        const wIdx = appState.wrong.indexOf(item.id);
+        if (wIdx >= 0) appState.wrong.splice(wIdx, 1);
+      }
+      saveState();
+      updateStats();
+      renderQuiz();
+    }
+
+    // ================= LIST RENDER =================
+    function renderList() {
+      const query = normVN($("#searchInput").value.trim());
+      const items = deck.filter((item) => {
+        if (!query) return true;
+        const haystack = normVN(
+          `${item.id} ${item.origLabel} ${item.q} ${item.options.A} ${item.options.B} ${item.options.C} ${item.options.D}`
+        );
+        return haystack.includes(query);
+      });
+
+      const container = $("#listContainer");
+      const empty = $("#listEmpty");
+      if (items.length === 0) {
+        container.innerHTML = "";
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      container.innerHTML = items
+        .map((item) => {
+          const isStarred = appState.starred.includes(item.id);
+          const isWrong = appState.wrong.includes(item.id);
+          const opts = ["A", "B", "C", "D"]
+            .map((k) => {
+              const cls = !hideListAnswers && k === item.answer ? "list-opt is-answer" : "list-opt";
+              return `<div class="${cls}"><strong>${k}.</strong> ${escapeHtml(item.options[k])}</div>`;
+            })
+            .join("");
+
+          return `
+            <article class="list-item">
+              <div class="card-meta" style="margin-bottom:6px;">
+                <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                  <span class="badge">Câu ${item.id}/70</span>
+                  <span class="badge" style="background:var(--surface-2);color:var(--text-muted);">${item.origLabel}</span>
+                  ${!hideListAnswers ? `<span class="badge badge-ok">Đáp án: ${item.answer}</span>` : ""}
+                  ${isWrong ? `<span class="badge badge-warn">Từng làm sai</span>` : ""}
+                </div>
+                <button class="star-btn ${isStarred ? "starred" : ""}" data-star-id="${item.id}" type="button">
+                  ${isStarred ? "★ Đã sao" : "☆"}
+                </button>
+              </div>
+              <div class="list-item-q">${escapeHtml(item.q)}</div>
+              <div class="list-opts">${opts}</div>
+              ${!hideListAnswers && item.note ? `<div class="note-box">${escapeHtml(item.note)}</div>` : ""}
+            </article>
+          `;
+        })
+        .join("");
+
+      container.querySelectorAll("[data-star-id]").forEach((btn) => {
+        btn.addEventListener("click", () => toggleStar(Number(btn.dataset.starId)));
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderCurrentTab() {
+      $$(".tab-btn").forEach((b) => b.classList.toggle("active", b.dataset.tab === appState.tab));
+      $("#view-flashcard").classList.toggle("hidden", appState.tab !== "flashcard");
+      $("#view-quiz").classList.toggle("hidden", appState.tab !== "quiz");
+      $("#view-list").classList.toggle("hidden", appState.tab !== "list");
+
+      if (appState.tab === "flashcard") renderFlashcard();
+      else if (appState.tab === "quiz") renderQuiz();
+      else renderList();
+    }
+
+    // ================= EVENTS =================
+    $$(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        appState.tab = btn.dataset.tab;
+        saveState();
+        renderCurrentTab();
+      });
+    });
+
+    $$("#partFilters .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        appState.filter = chip.dataset.filter;
+        saveState();
+        $$("#partFilters .chip").forEach((c) => c.classList.toggle("active", c.dataset.filter === appState.filter));
+        fcIndex = 0;
+        qzIndex = 0;
+        rebuildDeck(true);
+        renderCurrentTab();
+      });
+    });
+
+    $("#btnShuffle").addEventListener("click", () => {
+      for (let i = deck.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [deck[i], deck[j]] = [deck[j], deck[i]];
+      }
+      fcIndex = 0;
+      qzIndex = 0;
+      renderCurrentTab();
+    });
+
+    $("#btnRestoreOrder").addEventListener("click", () => {
+      fcIndex = 0;
+      qzIndex = 0;
+      rebuildDeck(true);
+      renderCurrentTab();
+    });
+
+    $("#btnTheme").addEventListener("click", () => {
+      appState.theme = appState.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    $("#btnResetProgress").addEventListener("click", () => {
+      if (!confirm("Đặt lại toàn bộ tiến độ (câu đã thuộc, gắn sao, câu làm sai, điểm trắc nghiệm)?")) return;
+      appState.mastered = [];
+      appState.starred = [];
+      appState.wrong = [];
+      qzAnswers = {};
+      saveState();
+      updateStats();
+      rebuildDeck(true);
+      renderCurrentTab();
+    });
+
+    // Flashcard controls
+    $("#flashcardEl").addEventListener("click", (e) => {
+      if (e.target.closest("button")) return;
+      $("#flashcardEl").classList.toggle("flipped");
+    });
+
+    $("#fcStarFront").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (deck[fcIndex]) toggleStar(deck[fcIndex].id);
+    });
+    $("#fcStarBack").addEventListener("click", (e) => {
+      e.stopPropagation();
+      if (deck[fcIndex]) toggleStar(deck[fcIndex].id);
+    });
+
+    $("#fcPrev").addEventListener("click", () => {
+      if (fcIndex > 0) {
+        fcIndex--;
+        renderFlashcard();
+      }
+    });
+    $("#fcNext").addEventListener("click", () => {
+      if (fcIndex < deck.length - 1) {
+        fcIndex++;
+        renderFlashcard();
+      }
+    });
+
+    $("#fcKnow").addEventListener("click", () => {
+      const item = deck[fcIndex];
+      if (!item) return;
+      if (!appState.mastered.includes(item.id)) {
+        appState.mastered.push(item.id);
+        saveState();
+        updateStats();
+      }
+      if (fcIndex < deck.length - 1) {
+        fcIndex++;
+      }
+      if (appState.filter === "unmastered") {
+        rebuildDeck(false);
+      }
+      renderFlashcard();
+    });
+
+    $("#fcNeedReview").addEventListener("click", () => {
+      const item = deck[fcIndex];
+      if (!item) return;
+      const idx = appState.mastered.indexOf(item.id);
+      if (idx >= 0) {
+        appState.mastered.splice(idx, 1);
+        saveState();
+        updateStats();
+      }
+      if (fcIndex < deck.length - 1) {
+        fcIndex++;
+      }
+      renderFlashcard();
+    });
+
+    // Quiz controls
+    $("#qzStar").addEventListener("click", () => {
+      if (deck[qzIndex]) toggleStar(deck[qzIndex].id);
+    });
+    $("#qzPrev").addEventListener("click", () => {
+      if (qzIndex > 0) {
+        qzIndex--;
+        renderQuiz();
+      }
+    });
+    $("#qzNext").addEventListener("click", () => {
+      if (qzIndex < deck.length - 1) {
+        qzIndex++;
+        renderQuiz();
+      }
+    });
+    $("#qzShuffleOpts").addEventListener("click", () => {
+      shuffleOptsEnabled = !shuffleOptsEnabled;
+      $("#qzShuffleOpts").textContent = `Đảo A/B/C/D: ${shuffleOptsEnabled ? "Bật" : "Tắt"}`;
+      QUESTIONS.forEach((q) => delete q._tmpOrder);
+      renderQuiz();
+    });
+    $("#qzRestart").addEventListener("click", () => {
+      deck.forEach((q) => {
+        delete qzAnswers[q.id];
+        delete q._tmpOrder;
+      });
+      qzIndex = 0;
+      updateStats();
+      renderQuiz();
+    });
+
+    // List controls
+    $("#searchInput").addEventListener("input", renderList);
+    $("#btnToggleHideAns").addEventListener("click", () => {
+      hideListAnswers = !hideListAnswers;
+      $("#btnToggleHideAns").textContent = hideListAnswers ? "👁️ Hiện đáp án" : "🙈 Ẩn đáp án";
+      renderList();
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+
+      if (appState.tab === "flashcard" && deck.length > 0) {
+        if (e.code === "Space") {
+          e.preventDefault();
+          $("#flashcardEl").classList.toggle("flipped");
+        } else if (e.key === "ArrowRight") {
+          if (fcIndex < deck.length - 1) {
+            fcIndex++;
+            renderFlashcard();
+          }
+        } else if (e.key === "ArrowLeft") {
+          if (fcIndex > 0) {
+            fcIndex--;
+            renderFlashcard();
+          }
+        } else if (e.key.toLowerCase() === "s") {
+          toggleStar(deck[fcIndex].id);
+        }
+      } else if (appState.tab === "quiz" && deck.length > 0) {
+        const item = deck[qzIndex];
+        const keyMap = { a: 0, "1": 0, b: 1, "2": 1, c: 2, "3": 2, d: 3, "4": 3 };
+        const kLower = e.key.toLowerCase();
+        if (kLower in keyMap && !qzAnswers[item.id]) {
+          const idx = keyMap[kLower];
+          const displayOrder = item._tmpOrder || ["A", "B", "C", "D"];
+          handleQuizSelect(item, displayOrder[idx], displayOrder);
+        } else if (e.key === "ArrowRight" || e.key === "Enter") {
+          if (qzIndex < deck.length - 1) {
+            qzIndex++;
+            renderQuiz();
+          }
+        } else if (e.key === "ArrowLeft") {
+          if (qzIndex > 0) {
+            qzIndex--;
+            renderQuiz();
+          }
+        }
+      }
+    });
+
+    // ================= INIT =================
+    applyTheme();
+    $$("#partFilters .chip").forEach((c) => c.classList.toggle("active", c.dataset.filter === appState.filter));
+    rebuildDeck(true);
+    updateStats();
+    renderCurrentTab();
+  </script>
+</body>
+</html>
